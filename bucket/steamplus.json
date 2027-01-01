@@ -1,0 +1,23 @@
+{
+  "version": "0.1.0",
+  "description": "SteamPlus CLI: query Steam prices, historical lows, deals, library and achievements",
+  "homepage": "https://github.com/steamplus-kit/steamplus",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/steamplus-kit/steamplus/releases/download/v0.1.0/steamplus_0.1.0_windows_amd64.zip",
+      "hash": "a5d222ac327e8cd89fae4fe56ed24e13594ff46c9cefe0e48e5cb835de40f194"
+    }
+  },
+  "bin": "steamplus.exe",
+  "checkver": {
+    "github": "https://github.com/steamplus-kit/steamplus"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/steamplus-kit/steamplus/releases/download/v$version/steamplus_$version_windows_amd64.zip"
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Scoop JSON manifests
+        run: |
+          python3 -m json.tool steamplus.json > /dev/null
+          python3 -m json.tool bucket/steamplus.json > /dev/null
+          echo "Scoop JSON manifests valid."
+
+      - name: Validate Formula Ruby syntax and download URLs
+        run: |
+          if command -v ruby >/dev/null 2>&1; then
+            ruby -c Formula/steamplus.rb
+          fi
+          urls=$(grep -oE 'https://github.com/[^"]+' Formula/steamplus.rb | sort -u)
+          for u in $urls; do
+            code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 60 "$u")
+            echo "$u -> $code"
+            [ "$code" = "200" ]
+          done
